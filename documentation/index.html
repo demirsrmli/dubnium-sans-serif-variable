@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubnium Serif · Demir Sürmeli</title>
+<style>
+@font-face{font-family:Dubnium;src:url("../fonts/webfonts/DubniumSerif.woff2") format("woff2");font-weight:300 800;font-display:swap}
+*{box-sizing:border-box}
+body{max-width:1440px;margin:auto;background:#fffefa;color:#201e1b;padding:3vw 5vw;font:400 21px/1.35 Dubnium,serif;--accent:#aa351d}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid;padding:1rem 0}
+h1{margin:.16em 0 .3em;font:435 clamp(42px,12.8vw,192px)/1.05 Dubnium,serif;letter-spacing:-.035em;text-align:center}
+a,output,.red{color:var(--accent);text-underline-offset:.18em}
+nav{border-top:1px solid}
+label,button,select,output{font:500 18px Dubnium,serif;font-variant-numeric:tabular-nums}
+button,select{padding:.25em .6em;background:transparent;border:1px solid currentColor;color:inherit;cursor:pointer;border-radius:0}
+button:hover{background:#201e1b;color:white}
+input{vertical-align:middle;max-width:26vw;accent-color:var(--accent)}
+output{display:inline-block;min-width:2.5em}
+#sample{display:block;width:100%;margin:.45em 0 .65em;border:0;background:transparent;color:inherit;outline-offset:6px;font:400 76px/1.19 Dubnium,serif;overflow-wrap:anywhere;white-space:pre-wrap;min-height:2.38em}
+#sample:focus{outline:1px dashed var(--accent)}
+footer{border-top:1px solid;border-bottom:0;font-size:18px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:1em 0 2em}
+section p{font-size:clamp(22px,3.7vw,53px);margin:.25em 0;overflow-wrap:anywhere}
+small{font-size:17px}
+@media(max-width:750px){section{grid-template-columns:1fr;gap:1em}nav{justify-content:start}body{padding:4vw}header{font-size:17px}}
+</style>
+<header><span>Demir Sürmeli</span><span class="red">№ 105 &nbsp; / &nbsp; Variable serif</span></header>
+<h1>Dubnium Serif</h1>
+<nav aria-label="Type controls">
+<label>Weight <input id="weight" type="range" min="300" max="800" value="400"> <output id="w" for="weight">400</output></label>
+<label>Size <input id="size" type="range" min="16" max="164" value="76"> <output id="s" for="size">76</output></label>
+<select id="lang" aria-label="Sample language"><option value="tr">Türkçe</option><option value="en">English</option><option value="az">Azərbaycan</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option></select>
+<label><input id="sc" type="checkbox"> Small caps</label>
+<label><input id="tn" type="checkbox"> Tabular</label>
+<button id="reset">Reset</button>
+</nav>
+<main>
+<p id="sample" role="textbox" aria-label="Editable sample" aria-multiline="true" contenteditable="plaintext-only" lang="tr" spellcheck="false">İstanbul, sabahın altısı. İlk vapur Karaköy’den ayrılıyor.</p>
+<footer><span class="red">Click the text to edit</span><a download href="../fonts/variable/DubniumSerif%5Bwght%5D.ttf">Variable TTF ↓</a></footer>
+<section><div><small class="red">01 &nbsp; / &nbsp; Latin</small><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz</p></div><div><small class="red">02 &nbsp; / &nbsp; Accents and figures</small><p lang="tr">Çç Ğğ Iı İi Öö Şş Üü<br>Æ Œ ẞ Ə Å Ç Ř Ź Ð<br>0123456789 &amp; ₺ € £ ¥</p></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id),sample=el('sample'),lang=el('lang');
+const texts={tr:sample.textContent,en:'The ferry left the pier at 06:15. Only the gulls followed.',az:'Bakı küçələrində səhərin ilk işıqları görünür.',fr:'À six heures, le premier bateau traverse le détroit.',de:'Über dem Fluss liegt noch der frühe Morgennebel.',pl:'Łódź odbiła od brzegu. Słońce wzeszło o szóstej.'};
+function styleSample(){
+ const weight=el('weight').value,size=el('size').value;
+ el('w').value=weight;el('s').value=size;
+ Object.assign(sample.style,{fontWeight:weight,fontSize:size+'px',fontVariantCaps:el('sc').checked?'small-caps':'normal',fontVariantNumeric:el('tn').checked?'tabular-nums':'normal'});
+}
+function setLanguage(){sample.lang=lang.value;sample.textContent=texts[lang.value]}
+function reset(){lang.value='tr';el('weight').value=400;el('size').value=innerWidth<750?40:76;el('tn').checked=el('sc').checked=false;setLanguage();styleSample()}
+lang.onchange=setLanguage;el('reset').onclick=reset;
+document.querySelectorAll('input').forEach(input=>input.oninput=styleSample);
+reset();
+</script>
+</html>
