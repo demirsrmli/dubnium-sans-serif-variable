@@ -1,34 +1,36 @@
-# Dubnium Serif
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/DrawingDark.svg">
+  <img src="documentation/Drawing.svg" width="100%" alt="Dubnium Serif. The outlines of Q, ğ and the ampersand take shape from their Bézier control points.">
+</picture>
 
-by Demir Sürmeli
+**Dubnium Serif** by [Demir Sürmeli](https://github.com/demirsrmli) is a variable serif for editorial typography. Its six upright weights span Light to ExtraBold, with small caps and language-specific forms for Turkish and Azerbaijani.
 
-![Dubnium Serif showing its two-storey g and Turkish breve in a short text about the morning ferry in Istanbul](documentation/Specimen.png)
+[Download the variable TTF](https://github.com/demirsrmli/dubnium-sans-serif-variable/raw/main/fonts/variable/DubniumSerif%5Bwght%5D.ttf) · [Static TTFs](fonts/ttf) · [WOFF2](fonts/webfonts/DubniumSerif.woff2) · [Still specimen](documentation/Specimen.png)
 
-Dubnium Serif is a variable Latin serif for titles, essays and editorial layouts. The name comes from element 105. Look for the slanted entry strokes on the lowercase stems, the narrow waist of the double-storey **g**, and the tail of the **Q** that curves beneath the next letter.
+## Drawing the ğ
 
-[Download the variable TTF](https://github.com/demirsrmli/dubnium-sans-serif-variable/raw/main/fonts/variable/DubniumSerif%5Bwght%5D.ttf) · [Static fonts](fonts/ttf) · [WOFF2](fonts/webfonts/DubniumSerif.woff2) · [Proof sheet](documentation/Weights.png)
+The first proof had two problems. The lower loop of the **g** pinched at the join, and the breve above **Ğ** looked too heavy. The revised loop has a separate inner contour. The breve gains less weight as the stem thickens, keeping a sliver of space between the accent and the letter.
 
-## Try it
+The animation traces the actual [Regular master](sources/DubniumSerif-Regular.ufoz). The squares sit on the contours. The round points control the bend of each curve. Follow the tail of the **Q** below the baseline, then watch the two loops of the **&** meet.
 
-Install the variable TTF for continuous control of the weight. For applications that need individual styles, install the static TTFs instead. The family appears in font menus as **Dubnium Serif**.
+## From Light to ExtraBold
 
-After downloading the repository, open [the interactive specimen](documentation/index.html) locally. Type your own sample, vary the weight and switch between proportional and tabular figures.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/WeightsDark.png">
+  <img src="documentation/Weights.png" width="100%" alt="Aa at 300, 400, 500, 600, 700 and 800">
+</picture>
 
-![Six weights of Dubnium Serif in Turkish, French, German, Polish and Italian](documentation/Weights.png)
+Three master drawings at 300, 400 and 800 define the weight range. The variable font interpolates between them. The six static cuts are Light, Regular, Medium, SemiBold, Bold and ExtraBold.
 
-| Axis | Minimum | Default | Maximum |
-| --- | --- | --- | --- |
-| Weight (`wght`) | 300 Light | 400 Regular | 800 ExtraBold |
-
-The intermediate styles are Medium (500), SemiBold (600) and Bold (700). Version 1.100 includes upright styles.
+To try a weight between cuts, [download the project](https://github.com/demirsrmli/dubnium-sans-serif-variable/archive/refs/heads/main.zip), unzip it and open [the specimen](documentation/index.html) in a browser. Set the language to Turkish, turn on small caps and type *İzmir, Iğdır* to see how the dotted and dotless forms differ.
 
 ## Language and layout
 
-The family contains 765 glyphs covering 542 Unicode code points. It includes all 319 encoded characters in GF Latin Core. Shaperglot reports support for 567 language and script combinations, including Turkish, Yoruba, Hausa and Azerbaijani. See [language coverage](documentation/languages.md) for the automated results.
+Version 1.100 contains 765 glyphs and covers 542 Unicode code points, including all 319 encoded characters in GF Latin Core. Shaperglot reported support for [567 language and script combinations](documentation/languages.md).
 
-- Turkish and Azerbaijani small caps retain the distinction between **i** and **ı** when the text language is set. Try *İzmir, Iğdır, Bakı*.
-- The `locl` feature adjusts the middle dot in Catalan *l·l*. The `mark` and `mkmk` features position combining marks.
-- Use `smcp` for small caps, `c2sc` to convert capitals to small caps and `tnum` for columns of figures. Proportional lining figures are the default.
+- `smcp` and `c2sc` select small capitals. Their strokes are slightly heavier than a scaled capital would be, so the hairlines stay visible.
+- `locl` positions the middle dot in Catalan *l·l*. The `mark` and `mkmk` features attach accents to letters and other accents.
+- `tnum` aligns columns of numbers. The default figures are proportional.
 
 ## On the web
 
