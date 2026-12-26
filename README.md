@@ -20,15 +20,15 @@ After downloading the repository, open [the interactive specimen](documentation/
 | --- | --- | --- | --- |
 | Weight (`wght`) | 300 Light | 400 Regular | 800 ExtraBold |
 
-The intermediate styles are Medium (500), SemiBold (600) and Bold (700). Version 1.000 includes upright styles.
+The intermediate styles are Medium (500), SemiBold (600) and Bold (700). Version 1.100 includes upright styles.
 
 ## Language and layout
 
-The family contains 715 glyphs covering 512 Unicode code points. It includes all 319 encoded characters in GF Latin Core. See [language coverage](documentation/languages.md) for the automated results.
+The family contains 765 glyphs covering 542 Unicode code points. It includes all 319 encoded characters in GF Latin Core. Shaperglot reports support for 567 language and script combinations, including Turkish, Yoruba, Hausa and Azerbaijani. See [language coverage](documentation/languages.md) for the automated results.
 
 - Turkish and Azerbaijani small caps retain the distinction between **i** and **ı** when the text language is set. Try *İzmir, Iğdır, Bakı*.
 - The `locl` feature adjusts the middle dot in Catalan *l·l*. The `mark` and `mkmk` features position combining marks.
-- Use `smcp` for small caps and `tnum` for columns of figures. Proportional lining figures are the default.
+- Use `smcp` for small caps, `c2sc` to convert capitals to small caps and `tnum` for columns of figures. Proportional lining figures are the default.
 
 ## On the web
 

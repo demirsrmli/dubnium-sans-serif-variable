@@ -20,10 +20,24 @@ f['prep'].program=Program()
 f['prep'].program.fromBytecode(bytes.fromhex('b8 01 ff 85 b0 04 8d'))
 f['maxp'].maxStackElements=2
 f['head'].modified=f['head'].created
-for g in f['glyf'].glyphs.values():
+from fontTools.ttLib.removeOverlaps import componentsOverlap
+import pathops
+gs=f.getGlyphSet()
+def intersects(glyph):
+    path=pathops.Path()
+    glyph.draw(path.getPen(glyphSet=gs))
+    contours=list(path.contours)
+    for i,left in enumerate(contours):
+        for right in contours[:i]:
+            overlap=pathops.op(left,right,pathops.PathOp.INTERSECTION).area
+            if overlap>.1 and (left.clockwise==right.clockwise or overlap<min(left.area,right.area)-.1):
+                return True
+    return False
+for n,g in f['glyf'].glyphs.items():
     g.expand(f['glyf'])
-    if g.numberOfContours>0:g.flags[0]|=0x40
-    if g.isComposite():g.components[0].flags|=0x400
+    # The C inside the copyright ring is entirely inside its counter.
+    if g.numberOfContours>1 and n!='copyright' and intersects(gs[n]):g.flags[0]|=0x40
+    if g.isComposite() and len(g.components)>1 and componentsOverlap(g,gs):g.components[0].flags|=0x400
 high,low=0,0
 statics=[]
 for wt,style in STYLES.items():

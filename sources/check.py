@@ -37,6 +37,8 @@ for wt in range(300,801,25):
                  'København, Reykjavík, Łódź, București, München, São Paulo.']:
         assert all(g for g,_ in shape(text)), text
     assert shape('İğüşçö')==shape('I\u0307g\u0306u\u0308s\u0327c\u0327o\u0308')
+    assert all(g for g,_ in shape('Ɓɓ Ɗɗ Ƙƙ Ƴƴ Ɛɛ Ɔɔ Ɲɲ ẹ́ ọ̀ Ǥǥ Ǯǯ'))
+    assert shape('ABC',c2sc=True)==shape('abc',smcp=True)
     assert shape('ı',smcp=True)!=shape('i',smcp=True)
     assert len(set(x for g,x in shape(digits,tnum=True)))==1
     assert len(set(x for g,x in shape(digits)))>1

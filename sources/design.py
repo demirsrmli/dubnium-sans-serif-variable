@@ -12,7 +12,7 @@ from ufoLib2 import Font
 from ufoLib2.objects import Component
 from glyphsets import unicodes_per_glyphset
 from symbols import disc
-import caps, lower, figures, symbols
+import caps, lower, figures, symbols, west
 
 HERE=Path(__file__).resolve().parent
 NAME='Dubnium Serif'
@@ -34,7 +34,7 @@ def master(weight):
     info.familyName=NAME
     info.styleName=STYLES[weight]
     info.versionMajor=1
-    info.versionMinor=0
+    info.versionMinor=100
     info.unitsPerEm=1000
     info.capHeight=700
     info.xHeight=480
@@ -45,7 +45,7 @@ def master(weight):
     info.openTypeHheaLineGap=info.openTypeOS2TypoLineGap=0
     info.openTypeOS2WinAscent=934
     info.openTypeOS2WinDescent=377
-    info.openTypeOS2Selection=[7]
+    info.openTypeOS2Selection=[7,8]
     info.openTypeOS2Type=[]
     info.openTypeOS2WeightClass=weight
     info.openTypeOS2VendorID='DSRM'
@@ -69,6 +69,19 @@ def master(weight):
             parse_path(path, glyph.getPen())
         return glyph
     for mod in (symbols,caps,lower,figures): mod.draw(g,w)
+    def extended(emit,level):
+        raw={}
+        def save(c,width,*paths):raw[c]=(width,paths)
+        for m in (caps,lower):m.draw(save,level)
+        west.draw(emit,level,raw)
+    extended(g,w)
+    g('\u2028',0)
+    g('\u2029',0)
+    g('\u0329',0,symbols.line(0,-45,0,-190,34+24*w))
+    for c,b,y in [('Ɵ','O',350),('ɵ','o',240)]:
+        wide=chars[b].width
+        gl=g(c,wide,symbols.line(85,y,wide-85,y,26+27*w))
+        chars[b].draw(gl.getPen())
     def put(gl,c,x=0,y=0):
         gl.components.append(Component(name(c),Transform().translate(round(x),round(y))))
     def scaled(gl,c,scale,x,y,yscale=None):
@@ -76,6 +89,11 @@ def master(weight):
         pen=gl.getPen()
         if scale*sy<0: pen=ReverseContourPen(pen)
         chars[c].draw(TransformPen(pen,Transform(scale,0,0,sy,x,y)))
+    scaled(g('ʒ',chars['Ʒ'].width*.83),'Ʒ',.83,0,-184,.95)
+    for c,b in [('Ǥ','G'),('ǥ','g')]:
+        wide=chars[b].width
+        gl=g(c,wide+15,symbols.line(wide-240,192 if b=='G' else -80,wide+4,192 if b=='G' else -80,28+26*w))
+        chars[b].draw(gl.getPen())
     def ring(c,letter,r,cy,scale):
         wide=r*2+86
         gl=g(c,wide,disc(wide/2,cy,r),disc(wide/2,cy,r-32-w*12,True))
@@ -169,6 +187,25 @@ def master(weight):
         gl=g(c,wide)
         put(gl,base)
         put(gl,mark,x,y)
+        for m in ('\u0301','\u0326','\u0328'):
+            ax,ay=anchor(base,m)
+            if mark!='caroncomb.alt' and zone(m)==zone(mark):
+                ay+=198 if zone(m)=='top' else -213
+            add_anchor(gl,zone(m),ax,ay)
+    for c,base in zip('ỆệỘộ','ẸẹỌọ'):
+        gl=g(c,chars[base].width)
+        put(gl,normalize('NFD',base)[0])
+        put(gl,'\u0323',gl.width/2)
+        put(gl,'\u0302',gl.width/2,700 if c.isupper() else 480)
+    gl=g('dotlessi.ogonek',chars['ı'].width)
+    put(gl,'ı')
+    put(gl,'\u0328',gl.width*.66)
+    add_anchor(gl,'top',gl.width/2,480)
+    gl=g('dotlessi.below',chars['ı'].width)
+    put(gl,'ı')
+    put(gl,'\u0323',gl.width/2)
+    add_anchor(gl,'top',gl.width/2,480)
+    add_anchor(chars['idotaccent'],'top',chars['i'].width/2,480)
     # Small caps use separate optical masters. Give the hairlines extra ink
     # at text weights and leave space around the reduced sidebearings.
     def small(c,width,*paths):
@@ -177,7 +214,8 @@ def master(weight):
         pen=TransformPen(gl.getPen(),Transform(factor,0,0,.78,9,0))
         for path in paths:parse_path(path,pen)
     caps.draw(small,.16+.84*w)
-    for c in 'ƏĲĿ':
+    extended(lambda c,width,*p:small(c,width,*p) if c.isupper() else None,.16+.84*w)
+    for c in 'ƏĲĿƟƷǤ':
         wide=chars[c].width*.825+18
         gl=g(name(c)+'.sc',wide)
         for comp in chars[c].components:
@@ -185,7 +223,7 @@ def master(weight):
         if not gl.components:scaled(gl,c,.825,9,0,.78)
     subs=[]
     for c in list(chars):
-        if len(c)!=1 or not c.islower():continue
+        if len(c)!=1 or not c.islower() or c in 'ệộ':continue
         upper='ẞ' if c=='ß' else c.upper()
         if len(upper)!=1 or upper not in chars:continue
         target=name(upper)+'.sc'
@@ -210,6 +248,24 @@ def master(weight):
     put(gl,'\u0307',gl.width/2,546)
     subs.append(('idotaccent','Idotaccent.sc'))
 
+    for c,b,m in [('ǰ','J','\u030c'),('ẗ','T','\u0308'),('ẘ','W','\u030a'),('ẙ','Y','\u030a')]:
+        target=name(c)+'.sc'
+        gl=g(target,chars[b+'.sc'].width)
+        put(gl,b+'.sc')
+        put(gl,m,gl.width/2,546)
+        subs.append((name(c),target))
+    gl=g('napostrophe.sc',chars['N.sc'].width+158)
+    put(gl,'’',-20,-85)
+    put(gl,'N.sc',158)
+    subs.extend([('mu','M.sc'),('napostrophe','napostrophe.sc'),(name('ȷ'),'J.sc'),('dotlessi.below',name('Ị')+'.sc')])
+    for c,b in zip('ỆỘ','ẸỌ'):
+        target=name(c)+'.sc'
+        gl=g(target,chars[name(b)+'.sc'].width)
+        put(gl,normalize('NFD',b)[0]+'.sc')
+        put(gl,'\u0323',gl.width/2)
+        put(gl,'\u0302',gl.width/2,546)
+        subs.append((name(c.lower()),target))
+    subs.append(('dotlessi.ogonek',name('Į')+'.sc'))
     missing=CORE-{ord(c) for c in chars if len(c)==1}
     assert not missing, ''.join(map(chr,sorted(missing)))
     font.glyphOrder=['.notdef']+sorted((gl.name for gl in font if gl.name!='.notdef'),
@@ -229,12 +285,22 @@ feature locl {
   sub l periodcentered' l by periodcentered.loclCAT;
   sub L periodcentered' L by periodcentered.loclCAT.case;
 } locl;
+@above = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C];
+feature ccmp {
+  sub i' @above by dotlessi;
+  sub idotaccent' @above by dotlessi;
+  sub j' @above by uni0237;
+  sub uni1ECB' @above by dotlessi.below;
+  sub iogonek' @above by dotlessi.ogonek;
+} ccmp;
 feature tnum {
   sub [zero one two three four five six seven eight nine] by
       [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
 } tnum;
 """
     font.features.text+='feature smcp {\n'+''.join(f'  sub {a} by {b};\n' for a,b in subs)+'} smcp;\n'
+    caps_pairs=[(name(c),name(c)+'.sc') for c in chars if len(c)==1 and category(c)=='Lu']
+    font.features.text+='feature c2sc {\n'+''.join(f'  sub {a} by {b};\n' for a,b in caps_pairs)+'} c2sc;\n'
     # Extend optical pairs to their precomposed equivalents.
     groups={}
     for c in chars:
