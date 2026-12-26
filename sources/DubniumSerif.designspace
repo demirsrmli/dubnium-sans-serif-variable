@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="300" maximum="800" default="400">
+      <map input="300" output="300"/>
+      <map input="400" output="400"/>
+      <map input="500" output="507"/>
+      <map input="600" output="611"/>
+      <map input="700" output="709"/>
+      <map input="800" output="800"/>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="DubniumSerif-Light.ufoz" name="DubniumSerif-Light" familyname="Dubnium Serif" stylename="Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="DubniumSerif-Regular.ufoz" name="DubniumSerif-Regular" familyname="Dubnium Serif" stylename="Regular">
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="DubniumSerif-ExtraBold.ufoz" name="DubniumSerif-ExtraBold" familyname="Dubnium Serif" stylename="ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="DubniumSerif-Light" familyname="Dubnium Serif" stylename="Light" postscriptfontname="DubniumSerif-Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="DubniumSerif-Regular" familyname="Dubnium Serif" stylename="Regular" postscriptfontname="DubniumSerif-Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="DubniumSerif-Medium" familyname="Dubnium Serif" stylename="Medium" postscriptfontname="DubniumSerif-Medium">
+      <location>
+        <dimension name="Weight" xvalue="507"/>
+      </location>
+    </instance>
+    <instance name="DubniumSerif-SemiBold" familyname="Dubnium Serif" stylename="SemiBold" postscriptfontname="DubniumSerif-SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="611"/>
+      </location>
+    </instance>
+    <instance name="DubniumSerif-Bold" familyname="Dubnium Serif" stylename="Bold" postscriptfontname="DubniumSerif-Bold">
+      <location>
+        <dimension name="Weight" xvalue="709"/>
+      </location>
+    </instance>
+    <instance name="DubniumSerif-ExtraBold" familyname="Dubnium Serif" stylename="ExtraBold" postscriptfontname="DubniumSerif-ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>
